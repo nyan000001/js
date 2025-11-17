@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+#wrapper { display:flex; text-align:center; gap:10px; }
+#wrapper * { padding:15px; border:1px solid #000; }
+.active { background:#f00; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+	<div id="a">
+		mouseover/mouseout
+		<div>child element</div>
+	</div>
+	<div id="b">
+		mouseenter/mouseleave
+		<div>child element</div>
+	</div>
+</div>
+<script>
+const get = id => document.getElementById(id);
+get('a').onmouseover = get('b').onmouseenter = e => {
+	e.target.classList.add('active');
+}
+get('a').onmouseout = get('b').onmouseleave = e => {
+	e.target.classList.remove('active');
+}
+</script>
+</body>
+</html>
